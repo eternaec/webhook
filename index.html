@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="pearl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#30000C" />
+  <meta name="description" content="ETERNA — Joyería y bisutería fina para mujeres. Piezas atemporales diseñadas para resaltar tu esencia." />
+  <title>ETERNA | Joyería &amp; Bisutería</title>
+
+  <!-- Tipografías editoriales y geométricas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@300;400;500;600;800&display=swap" rel="stylesheet" />
+
+  <link rel="icon" type="image/svg+xml" href="./assets/logo-eterna.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Luz ambiental sutil de fondo -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="ambient-orb orb-top"></div>
+    <div class="ambient-orb orb-bottom"></div>
+  </div>
+
+  <main class="shell">
+    <!-- Barra superior minimalista -->
+    <nav class="topbar" aria-label="Acciones rápidas">
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Cambiar atmósfera de color" title="Cambiar atmósfera Perla / Vino">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+        </svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <circle cx="12" cy="12" r="4.5" />
+          <path stroke-linecap="round" d="M12 2v2.2M12 19.8V22M4.93 4.93l1.55 1.55M17.52 17.52l1.55 1.55M2 12h2.2M19.8 12H22M4.93 19.07l1.55-1.55M17.52 6.48l1.55-1.55" />
+        </svg>
+      </button>
+
+      <span class="location-pill">GUAYAQUIL · ECUADOR</span>
+
+      <button type="button" class="icon-btn" id="shareBtn" aria-label="Compartir perfil de Eterna" title="Compartir enlace">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7" />
+          <polyline stroke-linecap="round" stroke-linejoin="round" points="16 6 12 2 8 6" />
+          <line stroke-linecap="round" x1="12" y1="2" x2="12" y2="15" />
+        </svg>
+      </button>
+    </nav>
+
+    <!-- Cabecera de Marca -->
+    <header class="brand-hero">
+      <div class="emblem-frame">
+        <div class="emblem-ring" aria-hidden="true"></div>
+        <div class="emblem-badge" role="img" aria-label="Logo ETERNA">
+          <span class="emblem-wordmark">ETERNA</span>
+        </div>
+      </div>
+
+      <h1 class="brand-title">ETERNA</h1>
+      <p class="brand-tagline">Joyería &amp; Bisutería Fina</p>
+      <p class="brand-editorial">Detalles atemporales creados para iluminar tu estilo cada día.</p>
+    </header>
+
+    <!-- Sección Principal de Enlaces -->
+    <section class="links-stack" aria-label="Enlaces oficiales de Eterna">
+
+      <!-- 1. Acordeón Desplegable: Redes Sociales -->
+      <div class="accordion-card" id="socialsAccordion">
+        <button
+          type="button"
+          class="link-card accordion-trigger"
+          id="socialsTrigger"
+          aria-expanded="false"
+          aria-controls="socialsPanel">
+          <span class="card-icon" aria-hidden="true">
+            <!-- Ícono destello / joya minimalista -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.2 6.3L20.5 11.5l-6.3 2.2L12 20l-2.2-6.3L3.5 11.5l6.3-2.2L12 3z" />
+            </svg>
+          </span>
+
+          <span class="card-copy">
+            <span class="card-title">Redes Sociales</span>
+            <span class="card-subtitle">Descubre nuestras colecciones y novedades</span>
+          </span>
+
+          <span class="card-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+              <polyline stroke-linecap="round" stroke-linejoin="round" points="6 9 12 15 18 9" />
+            </svg>
+          </span>
+        </button>
+
+        <!-- Panel desplegable con Instagram, TikTok y Facebook -->
+        <div class="accordion-panel" id="socialsPanel" role="region" aria-labelledby="socialsTrigger">
+          <div class="accordion-inner">
+            <div class="social-list">
+              <!-- Instagram -->
+              <a href="https://www.instagram.com/eterna_gye/" target="_blank" rel="noopener noreferrer" class="social-item" id="linkInstagram">
+                <span class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+                    <circle cx="12" cy="12" r="4.2" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                </span>
+                <span class="social-info">
+                  <span class="social-name">Instagram</span>
+                  <span class="social-handle">@eterna_gye</span>
+                </span>
+                <span class="social-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </span>
+              </a>
+
+              <!-- TikTok -->
+              <a href="https://www.tiktok.com/@eterna_ecu?lang=es" target="_blank" rel="noopener noreferrer" class="social-item" id="linkTiktok">
+                <span class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5" />
+                  </svg>
+                </span>
+                <span class="social-info">
+                  <span class="social-name">TikTok</span>
+                  <span class="social-handle">@eterna_ecu</span>
+                </span>
+                <span class="social-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </span>
+              </a>
+
+              <!-- Facebook -->
+              <a href="https://www.facebook.com/profile.php?id=61597690674049" target="_blank" rel="noopener noreferrer" class="social-item" id="linkFacebook">
+                <span class="social-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                </span>
+                <span class="social-info">
+                  <span class="social-name">Facebook</span>
+                  <span class="social-handle">Eterna</span>
+                </span>
+                <span class="social-arrow" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Botón Principal: Contactar a un Asesor (WhatsApp) -->
+      <a
+        href="https://wa.me/593967293859?text=Hola%20Eterna%2C%20me%20gustar%C3%ADa%20saber%20m%C3%A1s%20sobre...."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-card link-card--primary"
+        id="linkWhatsapp">
+        <span class="card-shimmer" aria-hidden="true"></span>
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+        </span>
+
+        <span class="card-copy">
+          <span class="card-title">Contactar a un asesor</span>
+          <span class="card-subtitle">Atención personalizada vía WhatsApp</span>
+        </span>
+
+        <span class="card-trailing" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6" />
+          </svg>
+        </span>
+      </a>
+
+      <!-- 3. Botón Editorial: Playlist de Spotify -->
+      <a
+        href="https://open.spotify.com/playlist/2d8SG6jB3UDMpv1hDZqajT?si=17zhiySpQkCG0dsj4KTRMA"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="link-card link-card--spotify"
+        id="linkSpotify">
+        <span class="card-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55">
+            <circle cx="12" cy="12" r="9.5" />
+            <path stroke-linecap="round" d="M8 10.2c2.8-.9 6-.7 8.5.7" />
+            <path stroke-linecap="round" d="M8.7 13.1c2.2-.7 4.7-.5 6.8.5" />
+            <path stroke-linecap="round" d="M9.5 15.9c1.7-.5 3.5-.3 5 .4" />
+          </svg>
+        </span>
+
+        <span class="card-copy">
+          <span class="card-title">Eterna · Spotify Playlist</span>
+          <span class="card-subtitle">La banda sonora de nuestra esencia</span>
+        </span>
+
+        <!-- Ecualizador minimalista animado -->
+        <span class="sound-bars" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+      </a>
+
+    </section>
+
+    <!-- Pie de página delicado -->
+    <footer class="brand-footer">
+      <div class="footer-divider" aria-hidden="true">
+        <span class="diamond"></span>
+      </div>
+      <p class="footer-copy">© <span id="currentYear"></span> ETERNA · Joyería &amp; Bisutería</p>
+    </footer>
+  </main>
+
+  <!-- Notificación flotante al copiar enlace -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    Enlace copiado al portapapeles
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

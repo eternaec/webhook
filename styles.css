@@ -1,0 +1,804 @@
+/* ==========================================================================
+   ETERNA — Haute Joaillerie Minimalist Bio-Link System
+   Paleta extraída del emblema oficial:
+   - Vino Oxblood Principal: #30000C / #31000C
+   - Vino Profundo:          #1B0006
+   - Vino Rubí Suave:        #4C0618
+   - Perla Rosada / Marfil:  #FAF6F5 / #EFE2E3
+   - Oro Champán Sutil:      #C8A474
+   ========================================================================== */
+
+:root,
+[data-theme="pearl"] {
+  --wine-core: #30000c;
+  --wine-deep: #1b0006;
+  --wine-rich: #480416;
+  --champagne: #c6a16e;
+  --champagne-soft: rgba(198, 161, 110, 0.28);
+
+  --bg-canvas: #faf6f5;
+  --bg-orb-1: rgba(48, 0, 12, 0.06);
+  --bg-orb-2: rgba(198, 161, 110, 0.11);
+
+  --text-primary: #260009;
+  --text-secondary: rgba(48, 0, 12, 0.66);
+  --text-muted: rgba(48, 0, 12, 0.45);
+
+  --card-bg: rgba(255, 255, 255, 0.78);
+  --card-bg-hover: rgba(255, 255, 255, 0.96);
+  --card-border: rgba(48, 0, 12, 0.11);
+  --card-border-hover: rgba(48, 0, 12, 0.28);
+  --card-shadow: 0 10px 30px -12px rgba(48, 0, 12, 0.08);
+  --card-shadow-hover: 0 16px 36px -12px rgba(48, 0, 12, 0.14);
+
+  --icon-box-bg: rgba(48, 0, 12, 0.05);
+  --icon-box-color: #30000c;
+
+  --subitem-bg: rgba(48, 0, 12, 0.025);
+  --subitem-bg-hover: rgba(48, 0, 12, 0.065);
+
+  --cta-bg: linear-gradient(135deg, #3b0211 0%, #30000c 55%, #200008 100%);
+  --cta-text: #f7efef;
+  --cta-subtext: rgba(239, 226, 227, 0.78);
+  --cta-icon-bg: rgba(239, 226, 227, 0.12);
+  --cta-border: rgba(198, 161, 110, 0.35);
+  --cta-shadow: 0 16px 34px -10px rgba(48, 0, 12, 0.36);
+
+  --toast-bg: #260009;
+  --toast-text: #faf6f5;
+}
+
+/* Atmósfera Nocturna: Terciopelo Vino */
+[data-theme="wine"] {
+  --bg-canvas: #190006;
+  --bg-orb-1: rgba(94, 8, 30, 0.38);
+  --bg-orb-2: rgba(198, 161, 110, 0.09);
+
+  --text-primary: #f6eeee;
+  --text-secondary: rgba(239, 226, 227, 0.72);
+  --text-muted: rgba(239, 226, 227, 0.46);
+
+  --card-bg: rgba(58, 3, 17, 0.48);
+  --card-bg-hover: rgba(74, 5, 22, 0.68);
+  --card-border: rgba(239, 226, 227, 0.13);
+  --card-border-hover: rgba(198, 161, 110, 0.42);
+  --card-shadow: 0 14px 34px -12px rgba(0, 0, 0, 0.45);
+  --card-shadow-hover: 0 18px 40px -10px rgba(0, 0, 0, 0.6);
+
+  --icon-box-bg: rgba(239, 226, 227, 0.08);
+  --icon-box-color: #efe2e3;
+
+  --subitem-bg: rgba(239, 226, 227, 0.04);
+  --subitem-bg-hover: rgba(239, 226, 227, 0.1);
+
+  --cta-bg: linear-gradient(135deg, #f8f1f1 0%, #eadada 100%);
+  --cta-text: #2a000a;
+  --cta-subtext: rgba(48, 0, 12, 0.72);
+  --cta-icon-bg: rgba(48, 0, 12, 0.08);
+  --cta-border: rgba(255, 255, 255, 0.45);
+  --cta-shadow: 0 14px 34px -10px rgba(0, 0, 0, 0.5);
+
+  --toast-bg: #f6eeee;
+  --toast-text: #260009;
+}
+
+/* Reset y Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  justify-content: center;
+  position: relative;
+  overflow-x: hidden;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Luz ambiental orgánica */
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  transition: background 0.5s ease;
+}
+
+.orb-top {
+  width: 420px;
+  height: 420px;
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-orb-1);
+}
+
+.orb-bottom {
+  width: 360px;
+  height: 360px;
+  bottom: -120px;
+  right: -80px;
+  background: var(--bg-orb-2);
+}
+
+/* Contenedor Principal */
+.shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 460px;
+  padding: max(1.35rem, env(safe-area-inset-top)) 1.35rem max(2.2rem, env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Barra Superior */
+.topbar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.6rem;
+  animation: fadeSlideDown 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.location-pill {
+  font-size: 0.63rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.icon-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+}
+
+.icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.icon-btn:hover {
+  transform: translateY(-1px);
+  border-color: var(--card-border-hover);
+  background: var(--card-bg-hover);
+}
+
+.icon-btn:active {
+  transform: scale(0.94);
+}
+
+[data-theme="pearl"] .icon-sun {
+  display: none;
+}
+
+[data-theme="wine"] .icon-moon {
+  display: none;
+}
+
+/* Hero / Identidad de Marca */
+.brand-hero {
+  text-align: center;
+  margin-bottom: 2.1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.emblem-frame {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+}
+
+.emblem-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  padding: 1.5px;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    var(--champagne) 80deg,
+    transparent 180deg,
+    var(--champagne) 260deg,
+    transparent 360deg
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.75;
+  animation: slowOrbit 16s linear infinite;
+}
+
+/* Emblema circular fiel al logo original #30000C */
+.emblem-badge {
+  width: 98px;
+  height: 98px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 28%, #470416 0%, #30000c 58%, #1e0007 100%);
+  box-shadow:
+    0 14px 28px -8px rgba(48, 0, 12, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.emblem-frame:hover .emblem-badge {
+  transform: scale(1.03);
+}
+
+.emblem-wordmark {
+  color: #efe2e3;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  font-size: 0.96rem;
+  letter-spacing: 0.11em;
+  padding-left: 0.11em; /* compensa el letter-spacing para centrado óptico exacto */
+}
+
+.brand-title {
+  font-family: "Montserrat", sans-serif;
+  font-weight: 600;
+  font-size: 1.18rem;
+  letter-spacing: 0.28em;
+  padding-left: 0.28em;
+  margin-bottom: 0.35rem;
+}
+
+.brand-tagline {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: 1.16rem;
+  letter-spacing: 0.03em;
+  color: var(--champagne);
+  margin-bottom: 0.55rem;
+}
+
+.brand-editorial {
+  font-size: 0.79rem;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 290px;
+}
+
+/* Stack de Tarjetas */
+.links-stack {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.links-stack > *:nth-child(1) {
+  animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both;
+}
+.links-stack > *:nth-child(2) {
+  animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both;
+}
+.links-stack > *:nth-child(3) {
+  animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+}
+
+/* Tarjeta Base */
+.link-card {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.95rem;
+  padding: 1.05rem 1.15rem;
+  border-radius: 18px;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  color: var(--text-primary);
+  text-decoration: none;
+  text-align: left;
+  font-family: inherit;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.28s ease,
+    background-color 0.28s ease;
+}
+
+.link-card:hover {
+  transform: translateY(-2px);
+  background: var(--card-bg-hover);
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.link-card:active {
+  transform: translateY(0) scale(0.988);
+}
+
+.card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: var(--icon-box-bg);
+  color: var(--icon-box-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.28s ease;
+}
+
+.card-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.link-card:hover .card-icon {
+  transform: scale(1.05);
+}
+
+.card-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  flex: 1;
+  min-width: 0;
+}
+
+.card-title {
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.card-subtitle {
+  font-size: 0.73rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.card-chevron,
+.card-trailing {
+  width: 28px;
+  height: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), color 0.25s ease;
+}
+
+.card-chevron svg,
+.card-trailing svg {
+  width: 17px;
+  height: 17px;
+}
+
+.link-card:hover .card-trailing {
+  transform: translateX(3px);
+  color: currentColor;
+}
+
+/* ==========================================================================
+   1. Acordeón Desplegable de Redes Sociales
+   ========================================================================== */
+.accordion-card {
+  border-radius: 18px;
+  background: var(--card-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--card-border);
+  box-shadow: var(--card-shadow);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+.accordion-card:hover {
+  border-color: var(--card-border-hover);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.accordion-card.is-open {
+  border-color: var(--card-border-hover);
+  background: var(--card-bg-hover);
+}
+
+.accordion-card .accordion-trigger {
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: none;
+  box-shadow: none;
+}
+
+.accordion-card .accordion-trigger:hover {
+  transform: none;
+}
+
+.accordion-card.is-open .card-chevron {
+  transform: rotate(180deg);
+  color: var(--champagne);
+}
+
+.accordion-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.accordion-card.is-open .accordion-panel {
+  grid-template-rows: 1fr;
+}
+
+.accordion-inner {
+  overflow: hidden;
+}
+
+.social-list {
+  padding: 0 0.85rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+  border-top: 1px solid var(--card-border);
+  margin-top: 0.1rem;
+  padding-top: 0.75rem;
+}
+
+.social-item {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.72rem 0.85rem;
+  border-radius: 13px;
+  background: var(--subitem-bg);
+  color: var(--text-primary);
+  text-decoration: none;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    background-color 0.25s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.accordion-card.is-open .social-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.accordion-card.is-open .social-item:nth-child(1) {
+  transition-delay: 0.05s;
+}
+.accordion-card.is-open .social-item:nth-child(2) {
+  transition-delay: 0.1s;
+}
+.accordion-card.is-open .social-item:nth-child(3) {
+  transition-delay: 0.15s;
+}
+
+.social-item:hover {
+  background: var(--subitem-bg-hover);
+  transform: translateX(3px);
+}
+
+.social-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--icon-box-bg);
+  color: var(--icon-box-color);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.social-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.social-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.social-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.social-handle {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+}
+
+.social-arrow {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  transition: transform 0.25s ease, color 0.25s ease;
+}
+
+.social-arrow svg {
+  width: 15px;
+  height: 15px;
+}
+
+.social-item:hover .social-arrow {
+  transform: translate(2px, -2px);
+  color: var(--champagne);
+}
+
+/* ==========================================================================
+   2. Botón Principal: Contactar a un Asesor (Vino Terciopelo)
+   ========================================================================== */
+.link-card--primary {
+  background: var(--cta-bg);
+  border-color: var(--cta-border);
+  color: var(--cta-text);
+  box-shadow: var(--cta-shadow);
+}
+
+.link-card--primary:hover {
+  background: var(--cta-bg);
+  border-color: var(--champagne);
+  box-shadow: 0 20px 40px -10px rgba(48, 0, 12, 0.46);
+}
+
+.link-card--primary .card-icon {
+  background: var(--cta-icon-bg);
+  color: var(--cta-text);
+}
+
+.link-card--primary .card-subtitle {
+  color: var(--cta-subtext);
+}
+
+.link-card--primary .card-trailing {
+  color: var(--cta-text);
+  opacity: 0.85;
+}
+
+/* Brillo de seda sutil */
+.card-shimmer {
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 80%
+  );
+  transform: skewX(-20deg);
+  animation: silkShimmer 6.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   3. Tarjeta Spotify: Ecualizador Minimalista
+   ========================================================================== */
+.sound-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2.5px;
+  height: 15px;
+  padding-right: 4px;
+  flex-shrink: 0;
+}
+
+.sound-bars span {
+  width: 2px;
+  border-radius: 2px;
+  background-color: var(--champagne);
+  animation: soundPulse 1.3s ease-in-out infinite;
+}
+
+.sound-bars span:nth-child(1) {
+  height: 45%;
+  animation-delay: 0s;
+}
+.sound-bars span:nth-child(2) {
+  height: 100%;
+  animation-delay: 0.22s;
+}
+.sound-bars span:nth-child(3) {
+  height: 60%;
+  animation-delay: 0.42s;
+}
+.sound-bars span:nth-child(4) {
+  height: 82%;
+  animation-delay: 0.15s;
+}
+
+/* Pie de página */
+.brand-footer {
+  margin-top: auto;
+  padding-top: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  animation: fadeSlideUp 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.38s both;
+}
+
+.footer-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 120px;
+}
+
+.footer-divider::before,
+.footer-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--card-border);
+}
+
+.diamond {
+  width: 5px;
+  height: 5px;
+  background: var(--champagne);
+  transform: rotate(45deg);
+  opacity: 0.75;
+}
+
+.footer-copy {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* Toast de confirmación */
+.toast {
+  position: fixed;
+  bottom: 1.6rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--toast-bg);
+  color: var(--toast-text);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  padding: 0.68rem 1.2rem;
+  border-radius: 999px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.22);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 50;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* Animaciones */
+@keyframes slowOrbit {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes silkShimmer {
+  0%,
+  68% {
+    left: -120%;
+  }
+  100% {
+    left: 160%;
+  }
+}
+
+@keyframes soundPulse {
+  0%,
+  100% {
+    transform: scaleY(0.45);
+    opacity: 0.65;
+  }
+  50% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Respeto por accesibilidad de movimiento reducido */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
